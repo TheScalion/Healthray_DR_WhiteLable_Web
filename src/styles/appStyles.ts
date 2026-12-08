@@ -1,7 +1,9 @@
 import { Dimensions, StyleSheet } from 'react-native';
 
-const { width } = Dimensions.get('window');
-export const IS_TABLET = width >= 768;
+// Use the shorter screen side so the tablet check stays stable when the
+// device rotates (a phone in landscape can be wider than 768).
+const { width, height } = Dimensions.get('window');
+export const IS_TABLET = Math.min(width, height) >= 600;
 
 export const styles = StyleSheet.create({
   button: {

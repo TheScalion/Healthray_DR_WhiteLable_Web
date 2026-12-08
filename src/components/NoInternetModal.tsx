@@ -10,7 +10,7 @@ interface NoInternetModalProps {
 // No Internet modal — single instance, works in any app state.
 export function NoInternetModal({ visible }: NoInternetModalProps) {
   return (
-    <Modal visible={visible} transparent animationType="fade" supportedOrientations={['landscape']}>
+    <Modal visible={visible} transparent animationType="fade" supportedOrientations={['portrait', 'portrait-upside-down', 'landscape', 'landscape-left', 'landscape-right']}>
       <View style={styles.modalOverlay}>
         <View style={styles.modalBox}>
           <Text style={styles.modalTitle}>No Internet</Text>

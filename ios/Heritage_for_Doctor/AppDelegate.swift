@@ -35,16 +35,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     return true
   }
 }
-// 🔒 LOCK ORIENTATION HERE
+// Allow the app to rotate freely between portrait and landscape.
 func application(
     _ application: UIApplication,
     supportedInterfaceOrientationsFor window: UIWindow?
   ) -> UIInterfaceOrientationMask {
 
     if UIDevice.current.userInterfaceIdiom == .pad {
-      return [.landscapeLeft, .landscapeRight]
+      return .all
     } else {
-      return .portrait
+      return .allButUpsideDown
     }
   }
 
